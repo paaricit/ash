@@ -7,12 +7,18 @@ import { pages, site } from "@/content/site";
 export function ClosingCta() {
   return (
     <Section tone="accent">
-      <Container>
-        <DisplayHeading as="h2" size="h1" invert className="!max-w-[var(--measure-lede)]">
+      <Container className="text-center">
+        <DisplayHeading
+          as="h2"
+          size="h1"
+          invert
+          measure="lede"
+          className="mx-auto"
+        >
           {pages.contact.heading}
         </DisplayHeading>
         <p
-          className="mt-6 m-0 text-paper"
+          className="mt-6 m-0 text-paper mx-auto"
           style={{ maxWidth: "var(--measure-lede)", fontSize: "var(--text-lede)" }}
         >
           {pages.contact.lede[0]}

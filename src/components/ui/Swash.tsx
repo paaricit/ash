@@ -1,11 +1,21 @@
-export function Swash({ className }: { className?: string }) {
+export function Swash({
+  className,
+  light = false,
+}: {
+  className?: string;
+  light?: boolean;
+}) {
   return (
     <svg
       className={className}
       viewBox="0 0 220 14"
       fill="none"
       aria-hidden="true"
-      style={{ width: "min(14rem, 70%)", height: "auto", color: "var(--color-accent)" }}
+      style={{
+        width: "min(16rem, 72%)",
+        height: "auto",
+        color: light ? "var(--color-paper)" : "var(--color-accent)",
+      }}
     >
       <path
         className="swash-draw"

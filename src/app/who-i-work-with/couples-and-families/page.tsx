@@ -1,4 +1,5 @@
 import { ClosingCta } from "@/components/blocks/ClosingCta";
+import { PageIntro } from "@/components/blocks/PageIntro";
 import { Container } from "@/components/ui/Container";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
 import { Prose } from "@/components/ui/Prose";
@@ -27,26 +28,19 @@ export default function CouplesPage() {
           { name: pages.couples.title, path: "/who-i-work-with/couples-and-families" },
         ])}
       />
-      <Section tone="paper">
-        <Container prose>
-          <Reveal>
-            <DisplayHeading as="h1" size="h1">
-              {pages.couples.heading}
-            </DisplayHeading>
-            <Prose className="mt-8">
-              <p>{pages.couples.intro}</p>
-            </Prose>
-            <div className="mt-8">
-              <Stanza lines={pages.couples.stanza} />
-            </div>
-            <Prose className="mt-8">
-              {pages.couples.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </Prose>
-          </Reveal>
-        </Container>
-      </Section>
+      <PageIntro eyebrow={pages.couples.title} heading={pages.couples.heading}>
+        <Prose>
+          <p>{pages.couples.intro}</p>
+        </Prose>
+        <div className="mt-8">
+          <Stanza lines={pages.couples.stanza} />
+        </div>
+        <Prose className="mt-8">
+          {pages.couples.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </Prose>
+      </PageIntro>
       <Section tone="deep">
         <Container>
           <Reveal>

@@ -1,5 +1,6 @@
 import { ClosingCta } from "@/components/blocks/ClosingCta";
 import { NumberedSteps } from "@/components/blocks/NumberedSteps";
+import { PageIntro } from "@/components/blocks/PageIntro";
 import { Container } from "@/components/ui/Container";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
 import { Prose } from "@/components/ui/Prose";
@@ -26,20 +27,13 @@ export default function WhatToExpectPage() {
           { name: pages.expect.title, path: "/therapy/what-to-expect" },
         ])}
       />
-      <Section tone="paper">
-        <Container prose>
-          <Reveal>
-            <DisplayHeading as="h1" size="h1">
-              {pages.expect.heading}
-            </DisplayHeading>
-            <Prose className="mt-8">
-              {pages.expect.intro.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </Prose>
-          </Reveal>
-        </Container>
-      </Section>
+      <PageIntro eyebrow={pages.expect.title} heading={pages.expect.heading}>
+        <Prose>
+          {pages.expect.intro.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </Prose>
+      </PageIntro>
       <Section tone="deep">
         <Container>
           <Reveal>

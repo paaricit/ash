@@ -13,11 +13,12 @@ export function Footer() {
             <p
               className="font-display m-0 text-paper"
               style={{
-                fontSize: "var(--text-h3)",
-                letterSpacing: "0.16em",
+                fontSize: "clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem)",
+                letterSpacing: "0.01em",
+                lineHeight: 1,
               }}
             >
-              {site.practice.wordmark}
+              {site.practice.logo}
             </p>
             <p
               className="mt-3 m-0 font-display italic"

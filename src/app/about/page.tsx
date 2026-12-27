@@ -71,7 +71,7 @@ export default function AboutPage() {
             </DisplayHeading>
             <ul className="mt-8 m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
               {pages.about.qualities.map((quality) => (
-                <li key={quality.name} className="border border-rule bg-paper-deep p-6 rounded-card">
+                <li key={quality.name} className="border-t border-rule pt-6">
                   <h3
                     className="font-display m-0 text-ink font-normal"
                     style={{ fontSize: "var(--text-h3)" }}

@@ -30,7 +30,7 @@
   */
 
 
-  --text-display: clamp(2.75rem, 1.7rem + 4.2vw, 5rem);
+  --text-display: clamp(2.25rem, 1.45rem + 3.2vw, 4.15rem);
   --text-h1: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
   --text-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
   --text-h3: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
@@ -61,7 +61,7 @@
 
   --radius-pill: 9999px;
   --radius-card: 2px;
-  --arch: 50% 50% 0 0 / 32% 32% 0 0;
+  --arch: 50% 50% 0 0;
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 180ms;
@@ -156,6 +156,13 @@ body {
 .arch-frame {
   border-radius: var(--arch);
   overflow: hidden;
+}
+
+.hero-wash {
+  background-color: #dce6e6;
+  background-image: url("/wash.svg");
+  background-size: cover;
+  background-position: center;
 }
 
 .swash-draw {

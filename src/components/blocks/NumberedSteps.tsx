@@ -13,9 +13,9 @@ export function NumberedSteps({ steps }: { steps: readonly Step[] }) {
     <ol className="m-0 list-none p-0 flex flex-col gap-[var(--space-block)]">
       {steps.map((step) => (
         <li key={step.number} className="grid gap-4 md:grid-cols-[5rem_1fr] items-start">
-          <p
-            className="font-display m-0 text-rule"
-            style={{ fontSize: "var(--text-display)", lineHeight: 1 }}
+            <p
+            className="font-display m-0 text-rule leading-none select-none"
+            style={{ fontSize: "clamp(3.5rem, 8vw, 6.5rem)", letterSpacing: "-0.04em" }}
           >
             {step.number}
           </p>

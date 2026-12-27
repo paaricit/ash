@@ -1,8 +1,10 @@
 import { ApproachGrid } from "@/components/blocks/ApproachGrid";
 import { ClosingCta } from "@/components/blocks/ClosingCta";
+import { PageIntro } from "@/components/blocks/PageIntro";
 import { Container } from "@/components/ui/Container";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Prose } from "@/components/ui/Prose";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -26,26 +28,17 @@ export default function TherapyPage() {
           { name: pages.therapy.title, path: "/therapy" },
         ])}
       />
-      <Section tone="paper">
-        <Container prose>
-          <Reveal>
-            <DisplayHeading as="h1" size="h1">
-              {pages.therapy.heading}
-            </DisplayHeading>
-            <Prose className="mt-8">
-              {pages.therapy.paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </Prose>
-          </Reveal>
-        </Container>
-      </Section>
+      <PageIntro eyebrow={pages.therapy.title} heading={pages.therapy.heading}>
+        <Prose>
+          {pages.therapy.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </Prose>
+      </PageIntro>
       <Section tone="deep">
         <Container>
           <Reveal>
-            <DisplayHeading as="h2" size="h2">
-              {pages.therapy.integrativeEyebrow}
-            </DisplayHeading>
+            <SectionLabel>{pages.therapy.integrativeEyebrow}</SectionLabel>
             <p className="mt-6 mb-8 text-ink-soft" style={{ maxWidth: "var(--measure-body)" }}>
               {pages.therapy.integrativeLede}
             </p>
@@ -65,7 +58,7 @@ export default function TherapyPage() {
               <p>{pages.therapy.questionBridge}</p>
               <p>{pages.therapy.questionNew}</p>
             </Prose>
-            <DisplayHeading as="h2" size="h1" className="mt-12 !max-w-none">
+            <DisplayHeading as="h2" size="h1" measure="none" className="mt-12">
               {pages.therapy.displayLine}
             </DisplayHeading>
           </Reveal>

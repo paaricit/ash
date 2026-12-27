@@ -22,7 +22,8 @@ export default function ContactPage() {
           <Reveal>
             <div className="grid gap-12 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <DisplayHeading as="h1" size="h1">
+                <Eyebrow>{pages.contact.title}</Eyebrow>
+                <DisplayHeading as="h1" size="h1" swash measure="lede" className="mt-4">
                   {pages.contact.heading}
                 </DisplayHeading>
                 <Prose className="mt-8">

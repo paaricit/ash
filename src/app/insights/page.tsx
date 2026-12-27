@@ -1,7 +1,7 @@
 import { ClosingCta } from "@/components/blocks/ClosingCta";
 import { InsightCard } from "@/components/blocks/InsightCard";
+import { PageIntro } from "@/components/blocks/PageIntro";
 import { Container } from "@/components/ui/Container";
-import { DisplayHeading } from "@/components/ui/DisplayHeading";
 import { Prose } from "@/components/ui/Prose";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -20,16 +20,15 @@ export default function InsightsPage() {
 
   return (
     <>
-      <Section tone="paper">
+      <PageIntro eyebrow={pages.insights.title} heading={pages.insights.heading}>
+        <Prose>
+          <p>{pages.insights.lede}</p>
+        </Prose>
+      </PageIntro>
+      <Section tone="deep">
         <Container>
           <Reveal>
-            <DisplayHeading as="h1" size="h1">
-              {pages.insights.heading}
-            </DisplayHeading>
-            <Prose className="mt-8">
-              <p>{pages.insights.lede}</p>
-            </Prose>
-            <div className="mt-12 flex flex-col gap-10">
+            <div className="flex flex-col gap-10">
               {posts.map((post) => (
                 <InsightCard key={post.slug} post={post} />
               ))}

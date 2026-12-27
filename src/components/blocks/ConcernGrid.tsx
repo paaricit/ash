@@ -12,7 +12,7 @@ export function ConcernGrid({
   return (
     <ul className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => (
-        <li key={item.name} className="bg-paper rounded-card p-6 border border-rule">
+        <li key={item.name} className="border-t border-rule pt-6">
           <Tag
             className="font-display m-0 text-ink font-normal"
             style={{ fontSize: "var(--text-h3)", lineHeight: "var(--leading-heading)" }}

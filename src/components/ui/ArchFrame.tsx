@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { cn } from "@/lib/cn";
 
 type ArchFrameProps = {
   src: string;
@@ -21,7 +22,7 @@ export function ArchFrame({
 
   return (
     <div
-      className={`arch-frame relative w-full ${className ?? ""}`}
+      className={cn("arch-frame relative w-full bg-paper-tint", className)}
       style={{ aspectRatio: ratio }}
     >
       <Image
@@ -29,8 +30,9 @@ export function ArchFrame({
         alt={alt}
         fill
         priority={priority}
+        unoptimized
         className="object-cover"
-        sizes="(max-width: 768px) 80vw, 36vw"
+        sizes="(max-width: 768px) 78vw, 28rem"
       />
     </div>
   );

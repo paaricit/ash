@@ -5,6 +5,7 @@ type EyebrowProps = {
   className?: string;
   invert?: boolean;
   onTint?: boolean;
+  "aria-hidden"?: boolean;
 };
 
 export function Eyebrow({
@@ -12,9 +13,11 @@ export function Eyebrow({
   className,
   invert = false,
   onTint = false,
+  "aria-hidden": ariaHidden,
 }: EyebrowProps) {
   return (
     <p
+      aria-hidden={ariaHidden}
       className={cn(
         "font-sans font-medium uppercase",
         invert ? "text-paper" : onTint ? "text-ink-soft" : "text-ink-muted",

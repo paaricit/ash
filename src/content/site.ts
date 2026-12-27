@@ -26,6 +26,7 @@ export type NavItem = {
 export const site = {
   practice: {
     name: "Inner Voice Therapy",
+    logo: "Inner Voice",
     wordmark: "INNER VOICE THERAPY",
     professionalEyebrow: "Psychotherapy & Counselling",
     tagline: "Understanding what lies beneath.",

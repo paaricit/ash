@@ -37,7 +37,7 @@ export function PillButton({
   const style = {
     letterSpacing: "var(--tracking-button)",
     fontSize: "var(--text-eyebrow)",
-    padding: "0.85rem 1.5rem",
+    padding: "0.95rem 1.85rem",
     transitionDuration: "var(--duration-fast)",
     transitionTimingFunction: "var(--ease)",
   } as const;

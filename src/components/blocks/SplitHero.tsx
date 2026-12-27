@@ -2,71 +2,70 @@ import { ArchFrame } from "@/components/ui/ArchFrame";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PillButton } from "@/components/ui/PillButton";
-import { Prose } from "@/components/ui/Prose";
 import { Stanza } from "@/components/ui/Stanza";
-import { site } from "@/content/site";
 
 type SplitHeroProps = {
-  eyebrow?: string;
   headingBefore: string;
   headingEmphasis: string;
   headingAfter: string;
   stanza: readonly string[];
-  paragraphs: readonly string[];
   imageSrc: string;
   imageAlt: string;
   primaryHref: string;
   primaryLabel: string;
-  secondaryHref: string;
-  secondaryLabel: string;
+  eyebrow: string;
+  tagline: string;
 };
 
 export function SplitHero({
-  eyebrow,
   headingBefore,
   headingEmphasis,
   headingAfter,
   stanza,
-  paragraphs,
   imageSrc,
   imageAlt,
   primaryHref,
   primaryLabel,
-  secondaryHref,
-  secondaryLabel,
+  eyebrow,
+  tagline,
 }: SplitHeroProps) {
   return (
-    <section className="relative overflow-hidden">
-      <div className="grid lg:grid-cols-2 min-h-[80vh]">
-        <div className="bg-paper relative flex items-end justify-center px-[var(--space-gutter)] pt-16 pb-8 lg:py-[var(--space-section)]">
-          <div className="w-full max-w-[28rem] lg:translate-x-[18%]">
+    <section>
+      <div className="grid lg:grid-cols-2 lg:min-h-[calc(100svh-5.5rem)]">
+        <div className="bg-paper flex items-end justify-center px-[var(--space-gutter)] pt-4 pb-0 lg:items-center lg:py-16">
+          <div className="w-[min(18.5rem,78%)] lg:w-[min(34rem,78%)]">
             <ArchFrame src={imageSrc} alt={imageAlt} priority />
           </div>
         </div>
-        <div className="bg-paper-tint flex items-center px-[var(--space-gutter)] py-[var(--space-section)]">
-          <div className="max-w-[36rem] lg:pl-8">
-            <Eyebrow onTint>{eyebrow ?? site.practice.professionalEyebrow}</Eyebrow>
-            <DisplayHeading as="h1" size="display" swash className="mt-5">
+        <div className="hero-wash flex items-center px-[var(--space-gutter)] py-12 lg:px-[10%] lg:py-20">
+          <div className="w-full max-w-[36rem]">
+            <Eyebrow onTint>{eyebrow}</Eyebrow>
+            <DisplayHeading
+              as="h1"
+              size="display"
+              swash
+              swashLight
+              className="mt-5"
+              measure="none"
+            >
               {headingBefore}
               <em className="italic font-normal">{headingEmphasis}</em>
               {headingAfter}
             </DisplayHeading>
-            <div className="mt-[var(--space-block)]">
-              <Stanza lines={stanza} />
-            </div>
-            <Prose className="mt-8">
-              {paragraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </Prose>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <Stanza className="mt-8" lines={stanza} />
+            <div className="mt-10">
               <PillButton href={primaryHref}>{primaryLabel}</PillButton>
-              <PillButton href={secondaryHref} variant="outline">
-                {secondaryLabel}
-              </PillButton>
             </div>
           </div>
         </div>
+      </div>
+      <div className="bg-accent text-paper text-center px-[var(--space-gutter)] py-8">
+        <p
+          className="m-0 font-display italic"
+          style={{ fontSize: "var(--text-lede)" }}
+        >
+          {tagline}
+        </p>
       </div>
     </section>
   );

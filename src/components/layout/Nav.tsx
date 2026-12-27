@@ -12,6 +12,8 @@ export function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80);
@@ -33,84 +35,128 @@ export function Nav() {
   }, [open]);
 
   useEffect(() => {
+    if (!open) return;
+
+    const panel = panelRef.current;
+    const first = panel?.querySelector<HTMLElement>("a, button");
+    first?.focus();
+
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
-        setOpenMenu(null);
+        menuButtonRef.current?.focus();
+        return;
       }
+      if (event.key !== "Tab" || !panel) return;
+      const focusable = [
+        ...panel.querySelectorAll<HTMLElement>("a[href], button:not([disabled])"),
+      ];
+      if (focusable.length === 0) return;
+      const firstEl = focusable[0];
+      const lastEl = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === firstEl) {
+        event.preventDefault();
+        lastEl.focus();
+      } else if (!event.shiftKey && document.activeElement === lastEl) {
+        event.preventDefault();
+        firstEl.focus();
+      }
+    };
+
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpenMenu(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 transition-colors",
-        scrolled || open ? "bg-paper border-b border-rule" : "bg-transparent",
-      )}
-      style={{
-        transitionDuration: "var(--duration-fast)",
-        transitionTimingFunction: "var(--ease)",
-      }}
-    >
-      <div
-        className="mx-auto flex items-center justify-between gap-4"
+    <>
+      <header
+        className={cn(
+          "sticky top-0 z-50 bg-paper transition-colors relative",
+          scrolled || open ? "border-b border-rule" : "border-b border-transparent",
+        )}
         style={{
-          maxWidth: "var(--container-max)",
-          paddingInline: "var(--space-gutter)",
-          paddingBlock: "1.1rem",
+          transitionDuration: "var(--duration-fast)",
+          transitionTimingFunction: "var(--ease)",
         }}
       >
-        <Link
-          href="/"
-          className="font-display text-ink no-underline"
+        <div
+          className="relative mx-auto flex items-center justify-between"
           style={{
-            letterSpacing: "0.16em",
-            fontSize: "var(--text-small)",
+            maxWidth: "var(--container-max)",
+            paddingInline: "var(--space-gutter)",
+            paddingBlock: "1.2rem",
           }}
         >
-          {site.practice.wordmark}
-        </Link>
-        <nav className="hidden lg:flex items-center gap-8" aria-label="Primary">
-          {site.nav.map((item) => (
-            <DesktopItem
-              key={item.href + item.label}
-              item={item}
-              openMenu={openMenu}
-              setOpenMenu={setOpenMenu}
-            />
-          ))}
-          <PillButton href="/contact">{site.cta.enquiry}</PillButton>
-        </nav>
-        <button
-          type="button"
-          className="lg:hidden bg-transparent border-0 p-2 text-ink"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          <span className="sr-only">{open ? "Close" : "Menu"}</span>
-          <span aria-hidden className="block w-6 h-[2px] bg-ink mb-1.5" />
-          <span aria-hidden className="block w-6 h-[2px] bg-ink mb-1.5" />
-          <span aria-hidden className="block w-6 h-[2px] bg-ink" />
-        </button>
-      </div>
-      {open ? (
-        <div
-          id="mobile-nav"
-          className="lg:hidden fixed inset-0 top-[64px] bg-paper overflow-y-auto"
-        >
-          <nav aria-label="Mobile" className="px-[var(--space-gutter)] py-8 flex flex-col gap-6">
-            {site.nav.map((item) => (
-              <MobileItem key={item.href + item.label} item={item} />
-            ))}
-            <PillButton href="/contact">{site.cta.enquiry}</PillButton>
+          <nav className="hidden lg:flex items-center gap-5 justify-start relative z-10" aria-label="Primary">
+            {site.nav
+              .filter((item) => item.label !== "Contact")
+              .map((item) => (
+                <DesktopItem
+                  key={item.href + item.label}
+                  item={item}
+                  openMenu={openMenu}
+                  setOpenMenu={setOpenMenu}
+                />
+              ))}
           </nav>
+          <Link
+            href="/"
+            className="font-display text-ink no-underline lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+            style={{
+              fontSize: "clamp(1.75rem, 1.3rem + 1.6vw, 2.35rem)",
+              letterSpacing: "0.01em",
+              lineHeight: 1,
+            }}
+          >
+            {site.practice.logo}
+          </Link>
+          <div className="flex items-center justify-end gap-3 relative z-10">
+            <span className="hidden lg:inline-flex">
+              <PillButton href="/contact">{site.cta.enquiry}</PillButton>
+            </span>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className="lg:hidden bg-transparent border-0 p-2 text-ink"
+              aria-expanded={open}
+              aria-controls="mobile-nav"
+              aria-label={open ? "Close navigation" : "Open navigation"}
+              onClick={() => setOpen((value) => !value)}
+            >
+              <span className="sr-only">{open ? "Close" : "Menu"}</span>
+              <span aria-hidden className="block w-6 h-[2px] bg-ink mb-1.5" />
+              <span aria-hidden className="block w-6 h-[2px] bg-ink mb-1.5" />
+              <span aria-hidden className="block w-6 h-[2px] bg-ink" />
+            </button>
+          </div>
         </div>
-      ) : null}
-    </header>
+        {open ? (
+          <div
+            ref={panelRef}
+            id="mobile-nav"
+            className="lg:hidden absolute inset-x-0 top-full bg-paper border-b border-rule overflow-y-auto max-h-[calc(100svh-5rem)]"
+          >
+            <nav
+              aria-label="Mobile"
+              className="px-[var(--space-gutter)] py-8 flex flex-col gap-6"
+            >
+              {site.nav.map((item) => (
+                <MobileItem key={item.href + item.label} item={item} />
+              ))}
+              <PillButton href="/contact">{site.cta.enquiry}</PillButton>
+            </nav>
+          </div>
+        ) : null}
+      </header>
+    </>
   );
 }
 
@@ -126,14 +172,16 @@ function DesktopItem({
   const id = useId();
   const ref = useRef<HTMLDivElement>(null);
   const expanded = openMenu === item.label;
+  const linkClass =
+    "text-ink no-underline font-sans uppercase bg-transparent border-0 p-0 cursor-pointer";
+  const linkStyle = {
+    fontSize: "0.7rem",
+    letterSpacing: "0.16em",
+  } as const;
 
   if (!item.children) {
     return (
-      <Link
-        href={item.href}
-        className="text-ink no-underline font-sans"
-        style={{ fontSize: "var(--text-small)", letterSpacing: "0.04em" }}
-      >
+      <Link href={item.href} className={linkClass} style={linkStyle}>
         {item.label}
       </Link>
     );
@@ -148,10 +196,11 @@ function DesktopItem({
     >
       <button
         type="button"
-        className="bg-transparent border-0 p-0 text-ink font-sans cursor-pointer"
-        style={{ fontSize: "var(--text-small)", letterSpacing: "0.04em" }}
+        className={linkClass}
+        style={linkStyle}
         aria-expanded={expanded}
         aria-controls={id}
+        aria-haspopup="true"
         onClick={() => setOpenMenu(expanded ? null : item.label)}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown") {
@@ -167,7 +216,7 @@ function DesktopItem({
       {expanded ? (
         <ul
           id={id}
-          className="absolute left-0 top-full m-0 list-none bg-paper border border-rule min-w-[16rem] p-3"
+          className="absolute left-0 top-full m-0 list-none bg-paper border border-rule min-w-[16rem] p-3 z-10"
         >
           {item.children.map((child) => (
             <li key={child.href + child.label}>
