@@ -5,13 +5,13 @@ import { Container } from "@/components/ui/Container";
 import { Prose } from "@/components/ui/Prose";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { pages } from "@/content/site";
+import { insights } from "@/content/pages/insights";
 import { getInsights } from "@/lib/mdx";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: pages.insights.title,
-  description: pages.insights.description,
+  title: insights.title,
+  description: insights.description,
   path: "/insights",
 });
 
@@ -20,9 +20,9 @@ export default function InsightsPage() {
 
   return (
     <>
-      <PageIntro eyebrow={pages.insights.title} heading={pages.insights.heading}>
+      <PageIntro eyebrow={insights.title} heading={insights.heading}>
         <Prose>
-          <p>{pages.insights.lede}</p>
+          <p>{insights.lede}</p>
         </Prose>
       </PageIntro>
       <Section tone="deep">

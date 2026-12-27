@@ -201,10 +201,6 @@ body {
   margin-top: 1.15em;
 }
 
-.prose-ivt p {
-  margin: 0;
-}
-
 .prose-ivt strong {
   color: var(--color-ink);
   font-weight: 500;

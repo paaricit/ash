@@ -7,7 +7,7 @@ import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
   title: site.legal.privacy.title,
-  description: site.legal.privacy.body,
+  description: site.practice.tagline,
   path: "/privacy",
 });
 

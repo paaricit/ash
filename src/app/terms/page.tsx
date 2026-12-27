@@ -5,11 +5,14 @@ import { Section } from "@/components/ui/Section";
 import { site } from "@/content/site";
 import { buildMetadata } from "@/lib/seo";
 
-export const metadata = buildMetadata({
-  title: site.legal.terms.title,
-  description: site.legal.terms.body,
-  path: "/terms",
-});
+export const metadata = {
+  robots: { index: false },
+  ...buildMetadata({
+    title: site.legal.terms.title,
+    description: site.practice.tagline,
+    path: "/terms",
+  }),
+};
 
 export default function TermsPage() {
   return (

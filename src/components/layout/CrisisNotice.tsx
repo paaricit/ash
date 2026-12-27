@@ -1,6 +1,9 @@
-import { site } from "@/content/site";
+import { filled, site } from "@/content/site";
 
 export function CrisisNotice() {
+  const services = [site.crisis.emergency, site.crisis.crisisLine].filter(filled);
+  const number = filled(site.crisis.number);
+
   return (
     <div className="border-t border-rule pt-[var(--space-block)]">
       <p
@@ -11,7 +14,9 @@ export function CrisisNotice() {
           lineHeight: "var(--leading-body)",
         }}
       >
-        {site.crisis.notice} {site.crisis.emergency} or {site.crisis.crisisLine}.
+        {number ? `${site.crisis.numberLabel} ${number}. ` : null}
+        {site.crisis.notice}{" "}
+        {services.length === 2 ? services.join(" or ") : site.crisis.genericServices}.
       </p>
     </div>
   );

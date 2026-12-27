@@ -1,36 +1,35 @@
-import { ApproachGrid } from "@/components/blocks/ApproachGrid";
+import { BulletList } from "@/components/blocks/BulletList";
 import { ClosingCta } from "@/components/blocks/ClosingCta";
 import { PageIntro } from "@/components/blocks/PageIntro";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Container } from "@/components/ui/Container";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
-import { Eyebrow } from "@/components/ui/Eyebrow";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { Prose } from "@/components/ui/Prose";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { JsonLd } from "@/components/seo/JsonLd";
+import { SubHeading } from "@/components/ui/SubHeading";
+import { how } from "@/content/pages/how";
 import { breadcrumbJsonLd } from "@/lib/schema";
-import { pages } from "@/content/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: pages.therapy.title,
-  description: pages.therapy.description,
+  title: "How I work",
+  description: how.description,
   path: "/therapy",
 });
 
-export default function TherapyPage() {
+export default function HowIWorkPage() {
   return (
     <>
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: pages.therapy.title, path: "/therapy" },
+          { name: "How I work", path: "/therapy" },
         ])}
       />
-      <PageIntro eyebrow={pages.therapy.title} heading={pages.therapy.heading}>
+      <PageIntro eyebrow={how.eyebrow} heading={how.headline}>
         <Prose>
-          {pages.therapy.paragraphs.map((paragraph) => (
+          {how.intro.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
         </Prose>
@@ -38,29 +37,32 @@ export default function TherapyPage() {
       <Section tone="deep">
         <Container>
           <Reveal>
-            <SectionLabel>{pages.therapy.integrativeEyebrow}</SectionLabel>
-            <p className="mt-6 mb-8 text-ink-soft" style={{ maxWidth: "var(--measure-body)" }}>
-              {pages.therapy.integrativeLede}
-            </p>
-            <ApproachGrid />
+            <DisplayHeading as="h2" size="h2" measure="none">
+              {how.approachesHeading}
+            </DisplayHeading>
+            <div className="mt-8 grid gap-[var(--space-block)] md:grid-cols-2">
+              {how.groups.map((group) => (
+                <div key={group.heading} className="border-t border-rule pt-6">
+                  <SubHeading>{group.heading}</SubHeading>
+                  <BulletList
+                    items={group.items.map(({ term, text }) => ({ term: `${term}:`, text }))}
+                    className="mt-4"
+                  />
+                </div>
+              ))}
+            </div>
           </Reveal>
         </Container>
       </Section>
       <Section tone="paper">
-        <Container>
+        <Container prose>
           <Reveal>
-            <Eyebrow>{pages.therapy.closingEyebrow}</Eyebrow>
-            <Prose className="mt-6">
-              {pages.therapy.closingParagraphs.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-              <p>{pages.therapy.questionOld}</p>
-              <p>{pages.therapy.questionBridge}</p>
-              <p>{pages.therapy.questionNew}</p>
-            </Prose>
-            <DisplayHeading as="h2" size="h1" measure="none" className="mt-12">
-              {pages.therapy.displayLine}
+            <DisplayHeading as="h2" size="h2">
+              {how.decide.heading}
             </DisplayHeading>
+            <Prose className="mt-6">
+              <p>{how.decide.text}</p>
+            </Prose>
           </Reveal>
         </Container>
       </Section>

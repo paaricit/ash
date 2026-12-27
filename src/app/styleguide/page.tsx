@@ -66,8 +66,8 @@ export default function StyleguidePage() {
       <Section tone="deep">
         <Container>
           <PullQuote
-            text={site.quotes.rogers.text}
-            attribution={site.quotes.rogers.attribution}
+            text={site.practice.tagline}
+            attribution={site.practice.name}
           />
         </Container>
       </Section>

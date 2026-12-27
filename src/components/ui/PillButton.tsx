@@ -21,7 +21,7 @@ export function PillButton({
   invert = false,
 }: PillButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center rounded-pill font-sans font-medium uppercase no-underline transition-colors",
+    "inline-flex items-center justify-center text-center rounded-pill font-sans font-medium uppercase no-underline transition-colors",
     variant === "solid" &&
       (invert
         ? "bg-paper text-accent hover:bg-paper-deep"

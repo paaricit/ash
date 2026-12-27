@@ -2,32 +2,28 @@ import { ArchFrame } from "@/components/ui/ArchFrame";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { PillButton } from "@/components/ui/PillButton";
-import { Stanza } from "@/components/ui/Stanza";
+import { Prose } from "@/components/ui/Prose";
+
+type Action = { href: string; label: string };
 
 type SplitHeroProps = {
-  headingBefore: string;
-  headingEmphasis: string;
-  headingAfter: string;
-  stanza: readonly string[];
+  heading: string;
+  paragraphs: readonly string[];
   imageSrc: string;
   imageAlt: string;
-  primaryHref: string;
-  primaryLabel: string;
+  primary: Action;
+  secondary: Action;
   eyebrow: string;
-  tagline: string;
 };
 
 export function SplitHero({
-  headingBefore,
-  headingEmphasis,
-  headingAfter,
-  stanza,
+  heading,
+  paragraphs,
   imageSrc,
   imageAlt,
-  primaryHref,
-  primaryLabel,
+  primary,
+  secondary,
   eyebrow,
-  tagline,
 }: SplitHeroProps) {
   return (
     <section>
@@ -48,24 +44,21 @@ export function SplitHero({
               className="mt-5"
               measure="none"
             >
-              {headingBefore}
-              <em className="italic font-normal">{headingEmphasis}</em>
-              {headingAfter}
+              {heading}
             </DisplayHeading>
-            <Stanza className="mt-8" lines={stanza} />
-            <div className="mt-10">
-              <PillButton href={primaryHref}>{primaryLabel}</PillButton>
+            <Prose className="mt-8">
+              {paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </Prose>
+            <div className="mt-10 flex flex-wrap gap-4">
+              <PillButton href={primary.href}>{primary.label}</PillButton>
+              <PillButton href={secondary.href} variant="outline">
+                {secondary.label}
+              </PillButton>
             </div>
           </div>
         </div>
-      </div>
-      <div className="bg-accent text-paper text-center px-[var(--space-gutter)] py-8">
-        <p
-          className="m-0 font-display italic"
-          style={{ fontSize: "var(--text-lede)" }}
-        >
-          {tagline}
-        </p>
       </div>
     </section>
   );

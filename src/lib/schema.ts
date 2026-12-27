@@ -1,40 +1,47 @@
-import { site, siteUrl } from "@/content/site";
+import { filled, site, siteUrl } from "@/content/site";
+
+// Unfilled [TODO] values are left out: structured data is public.
+const { therapist, jurisdiction, contact, practice } = site;
+
+function person() {
+  return {
+    "@type": "Person",
+    name: filled(therapist.fullName) ?? therapist.firstName,
+    jobTitle: filled(therapist.title) ?? therapist.titleDisplay,
+  };
+}
 
 export function professionalServiceJsonLd() {
-  const url = siteUrl();
+  const area = [jurisdiction.region, jurisdiction.country].filter(filled).join(", ");
+  const fees = filled(contact.fees);
+  const location = filled(contact.location);
+
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    name: site.practice.name,
-    description: site.practice.tagline,
-    url,
-    priceRange: site.contact.fees,
-    areaServed: {
-      "@type": "AdministrativeArea",
-      name: `${site.jurisdiction.region}, ${site.jurisdiction.country}`,
-    },
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: site.contact.location,
-    },
+    name: practice.name,
+    description: practice.tagline,
+    url: siteUrl(),
+    ...(fees && { priceRange: fees }),
+    ...(area && { areaServed: { "@type": "AdministrativeArea", name: area } }),
+    ...(location && {
+      address: { "@type": "PostalAddress", streetAddress: location },
+    }),
   };
 }
 
 export function personJsonLd() {
+  const schools = therapist.qualifications.filter(filled);
+  const registration = filled(therapist.registration);
+
   return {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: site.therapist.fullName,
-    jobTitle: site.therapist.title,
-    alumniOf: site.therapist.qualifications.map((label) => ({
-      "@type": "CollegeOrUniversity",
-      name: label,
-    })),
-    hasCredential: site.therapist.registration,
-    worksFor: {
-      "@type": "ProfessionalService",
-      name: site.practice.name,
-    },
+    ...person(),
+    ...(schools.length > 0 && {
+      alumniOf: schools.map((name) => ({ "@type": "CollegeOrUniversity", name })),
+    }),
+    ...(registration && { hasCredential: registration }),
+    worksFor: { "@type": "ProfessionalService", name: practice.name },
   };
 }
 
@@ -59,15 +66,8 @@ export function articleJsonLd({
     datePublished: publishedAt,
     dateModified: updatedAt,
     url: `${siteUrl()}${path}`,
-    author: {
-      "@type": "Person",
-      name: site.therapist.fullName,
-      jobTitle: site.therapist.title,
-    },
-    publisher: {
-      "@type": "ProfessionalService",
-      name: site.practice.name,
-    },
+    author: person(),
+    publisher: { "@type": "ProfessionalService", name: practice.name },
   };
 }
 

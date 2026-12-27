@@ -6,7 +6,7 @@ import { DisplayHeading } from "@/components/ui/DisplayHeading";
 import { PillButton } from "@/components/ui/PillButton";
 import { Prose } from "@/components/ui/Prose";
 import { Section } from "@/components/ui/Section";
-import { pages } from "@/content/site";
+import { insights } from "@/content/pages/insights";
 import { getInsight, getInsights } from "@/lib/mdx";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { articleJsonLd, breadcrumbJsonLd } from "@/lib/schema";
@@ -64,7 +64,7 @@ export default async function InsightPage({
       <JsonLd
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
-          { name: pages.insights.title, path: "/insights" },
+          { name: insights.title, path: "/insights" },
           { name: post.title, path: `/insights/${post.slug}` },
         ])}
       />

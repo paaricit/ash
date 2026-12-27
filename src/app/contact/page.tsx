@@ -5,16 +5,21 @@ import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Prose } from "@/components/ui/Prose";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { pages, site } from "@/content/site";
+import { contact } from "@/content/pages/contact";
+import { filled, site } from "@/content/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: pages.contact.title,
-  description: pages.contact.description,
+  title: contact.title,
+  description: contact.lede,
   path: "/contact",
 });
 
 export default function ContactPage() {
+  const practical = contact.practical.filter((item) => filled(site.contact[item.key]));
+  const confidentiality = filled(site.contact.confidentiality);
+  const services = [site.crisis.emergency, site.crisis.crisisLine].filter(filled);
+
   return (
     <>
       <Section tone="paper">
@@ -22,18 +27,16 @@ export default function ContactPage() {
           <Reveal>
             <div className="grid gap-12 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <Eyebrow>{pages.contact.title}</Eyebrow>
+                <Eyebrow>{contact.title}</Eyebrow>
                 <DisplayHeading as="h1" size="h1" swash measure="lede" className="mt-4">
-                  {pages.contact.heading}
+                  {contact.heading}
                 </DisplayHeading>
                 <Prose className="mt-8">
-                  {pages.contact.lede.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
+                  <p>{contact.lede}</p>
                 </Prose>
               </div>
               <div className="lg:col-span-7">
-                <Eyebrow>{pages.contact.enquireHeading}</Eyebrow>
+                <Eyebrow>{contact.enquireHeading}</Eyebrow>
                 <div className="mt-6">
                   <EnquiryForm />
                 </div>
@@ -44,50 +47,51 @@ export default function ContactPage() {
       </Section>
       <Section tone="deep">
         <Container prose>
-          <Reveal>
+          <DisplayHeading as="h2" size="h2">
+            {contact.urgent.heading}
+          </DisplayHeading>
+          <Prose className="mt-6">
+            <p>{contact.urgent.text}</p>
+            {services.map((service) => (
+              <p key={service}>{service}</p>
+            ))}
+          </Prose>
+        </Container>
+      </Section>
+      {practical.length > 0 ? (
+        <Section tone="paper">
+          <Container prose>
             <DisplayHeading as="h2" size="h2">
-              {pages.contact.practicalHeading}
+              {contact.practicalHeading}
             </DisplayHeading>
             <dl className="mt-8 grid gap-6">
-              {pages.contact.practical.map((item) => (
+              {practical.map((item) => (
                 <div key={item.key}>
-                  <dt className="font-sans font-medium uppercase text-ink-muted" style={{ fontSize: "var(--text-eyebrow)", letterSpacing: "var(--tracking-eyebrow)" }}>
+                  <dt
+                    className="font-sans font-medium uppercase text-ink-muted"
+                    style={{ fontSize: "var(--text-eyebrow)", letterSpacing: "var(--tracking-eyebrow)" }}
+                  >
                     {item.label}
                   </dt>
                   <dd className="m-0 mt-2 text-ink-soft">{site.contact[item.key]}</dd>
                 </div>
               ))}
             </dl>
-          </Reveal>
-        </Container>
-      </Section>
-      <Section tone="paper">
-        <Container prose>
-          <Reveal>
+          </Container>
+        </Section>
+      ) : null}
+      {confidentiality ? (
+        <Section tone="paper">
+          <Container prose>
             <DisplayHeading as="h2" size="h2">
-              {pages.contact.confidentialityHeading}
+              {contact.confidentialityHeading}
             </DisplayHeading>
             <Prose className="mt-6">
-              <p>{site.contact.confidentiality}</p>
+              <p>{confidentiality}</p>
             </Prose>
-          </Reveal>
-        </Container>
-      </Section>
-      <Section tone="deep">
-        <Container prose>
-          <Reveal>
-            <DisplayHeading as="h2" size="h2">
-              {pages.contact.urgentHeading}
-            </DisplayHeading>
-            <Prose className="mt-6">
-              <p>{pages.contact.urgentLead}</p>
-              <p>
-                {site.crisis.contactPageLead} {site.crisis.emergency}. {site.crisis.crisisLine}.
-              </p>
-            </Prose>
-          </Reveal>
-        </Container>
-      </Section>
+          </Container>
+        </Section>
+      ) : null}
     </>
   );
 }

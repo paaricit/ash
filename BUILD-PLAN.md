@@ -2,20 +2,20 @@
 
 **Stack:** Next.js 15 (App Router) · TypeScript · Tailwind v4 · MDX · Resend · Vercel
 **Visual reference:** Squarespace "Grace" by Sommerful Studio
-**Copy source:** `content/Inner Voice Therapy — Final Website Copy.docx`
+**Copy source:** `Website Content Dec 2026.pdf` (held outside the repo), used verbatim. See `CONTENT-PLAN.md` for open wording questions.
 
 ## Hard constraints
 
 - No testimonials unless the therapist confirms their regulator permits them.
 - No Meta Pixel, Google Ads, GA4, or reCAPTCHA. Plausible only.
 - Form: honeypot + server-side rate limit. Never log submission bodies.
-- CTA is **Make an Enquiry**, not Book Now.
+- CTA is **Book a free consultation**. It links to the enquiry form; there is no booking system.
 - Crisis notice in the footer of every page.
 - No `schema.org/Psychologist` unless that is the registered title.
 
 ## Routes
 
-`/` · `/about` · `/therapy` · `/therapy/what-to-expect` · `/who-i-work-with` · `/who-i-work-with/children-and-adolescents` · `/who-i-work-with/couples-and-families` · `/insights` · `/insights/[slug]` · `/contact` · `/privacy` · `/terms` · `/styleguide` (dev only)
+`/` · `/about` · `/therapy` (How I work) · `/trauma-informed-therapy` · `/faq` · `/who-i-work-with` · `/who-i-work-with/{children-and-adolescents,adults,couples,families,adhd-and-autism}` · `/insights` · `/insights/[slug]` · `/contact` · `/privacy` · `/terms` · `/styleguide` (dev only)
 
 ## 7. Accessibility + performance
 
@@ -35,7 +35,7 @@ Performance targets: LCP < 2.0s, CLS < 0.05, Lighthouse ≥ 95 across all four c
 
 ## 8. Launch gate
 
-Do not deploy until every `[TODO]` is gone, jurisdiction is confirmed, crisis numbers are verified, insight posts are written by the therapist or left unpublished, and the enquiry form is tested end-to-end.
+Unfilled `[TODO]` values are hidden from visitors, so check `src/content/site.ts` itself, not the pages. Do not deploy until every `[TODO]` is gone, a real portrait replaces the placeholder, jurisdiction is confirmed, crisis numbers are verified, insight posts are written by the therapist or left unpublished, and the enquiry form is tested end-to-end.
 
 ## 9. Deploy
 

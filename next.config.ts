@@ -18,6 +18,16 @@ const csp = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/therapy/what-to-expect", destination: "/faq", permanent: true },
+      {
+        source: "/who-i-work-with/couples-and-families",
+        destination: "/who-i-work-with/couples",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

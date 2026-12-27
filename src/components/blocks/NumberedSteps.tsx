@@ -8,7 +8,13 @@ type Step = {
   questions?: readonly string[];
 };
 
-export function NumberedSteps({ steps }: { steps: readonly Step[] }) {
+export function NumberedSteps({
+  steps,
+  headingAs: Tag = "h2",
+}: {
+  steps: readonly Step[];
+  headingAs?: "h2" | "h3";
+}) {
   return (
     <ol className="m-0 list-none p-0 flex flex-col gap-[var(--space-block)]">
       {steps.map((step) => (
@@ -20,12 +26,12 @@ export function NumberedSteps({ steps }: { steps: readonly Step[] }) {
             {step.number}
           </p>
           <div>
-            <h2
+            <Tag
               className="font-display m-0 text-ink font-normal"
               style={{ fontSize: "var(--text-h2)" }}
             >
               {step.title}
-            </h2>
+            </Tag>
             <Prose className="mt-4">
               {step.body.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>

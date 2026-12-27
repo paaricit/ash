@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
+import { audienceHub } from "@/content/pages/audiences";
 import { site, type NavItem } from "@/content/site";
 import { PillButton } from "@/components/ui/PillButton";
 import { cn } from "@/lib/cn";
@@ -95,21 +96,9 @@ export function Nav() {
             paddingBlock: "1.2rem",
           }}
         >
-          <nav className="hidden lg:flex items-center gap-5 justify-start relative z-10" aria-label="Primary">
-            {site.nav
-              .filter((item) => item.label !== "Contact")
-              .map((item) => (
-                <DesktopItem
-                  key={item.href + item.label}
-                  item={item}
-                  openMenu={openMenu}
-                  setOpenMenu={setOpenMenu}
-                />
-              ))}
-          </nav>
           <Link
             href="/"
-            className="font-display text-ink no-underline lg:absolute lg:left-1/2 lg:-translate-x-1/2"
+            className="shrink-0 font-display text-ink no-underline"
             style={{
               fontSize: "clamp(1.75rem, 1.3rem + 1.6vw, 2.35rem)",
               letterSpacing: "0.01em",
@@ -118,14 +107,26 @@ export function Nav() {
           >
             {site.practice.logo}
           </Link>
+          <nav className="hidden xl:flex items-center gap-4" aria-label="Primary">
+            {site.nav
+              .filter((item) => item.label !== "Contact")
+              .map((item) => (
+                <DesktopItem
+                  key={item.href}
+                  item={item}
+                  openMenu={openMenu}
+                  setOpenMenu={setOpenMenu}
+                />
+              ))}
+          </nav>
           <div className="flex items-center justify-end gap-3 relative z-10">
-            <span className="hidden lg:inline-flex">
-              <PillButton href="/contact">{site.cta.enquiry}</PillButton>
+            <span className="hidden xl:inline-flex">
+              <PillButton href="/contact">{site.cta.book}</PillButton>
             </span>
             <button
               ref={menuButtonRef}
               type="button"
-              className="lg:hidden bg-transparent border-0 p-2 text-ink"
+              className="xl:hidden bg-transparent border-0 p-2 text-ink"
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close navigation" : "Open navigation"}
@@ -142,7 +143,7 @@ export function Nav() {
           <div
             ref={panelRef}
             id="mobile-nav"
-            className="lg:hidden absolute inset-x-0 top-full bg-paper border-b border-rule overflow-y-auto max-h-[calc(100svh-5rem)]"
+            className="xl:hidden absolute inset-x-0 top-full bg-paper border-b border-rule overflow-y-auto max-h-[calc(100svh-5rem)]"
           >
             <nav
               aria-label="Mobile"
@@ -151,7 +152,7 @@ export function Nav() {
               {site.nav.map((item) => (
                 <MobileItem key={item.href + item.label} item={item} />
               ))}
-              <PillButton href="/contact">{site.cta.enquiry}</PillButton>
+              <PillButton href="/contact">{site.cta.book}</PillButton>
             </nav>
           </div>
         ) : null}
@@ -173,10 +174,10 @@ function DesktopItem({
   const ref = useRef<HTMLDivElement>(null);
   const expanded = openMenu === item.label;
   const linkClass =
-    "text-ink no-underline font-sans uppercase bg-transparent border-0 p-0 cursor-pointer";
+    "whitespace-nowrap text-ink no-underline font-sans uppercase bg-transparent border-0 p-0 cursor-pointer";
   const linkStyle = {
     fontSize: "0.7rem",
-    letterSpacing: "0.16em",
+    letterSpacing: "0.12em",
   } as const;
 
   if (!item.children) {
@@ -190,7 +191,7 @@ function DesktopItem({
   return (
     <div
       ref={ref}
-      className="relative"
+      className="relative flex items-center"
       onMouseEnter={() => setOpenMenu(item.label)}
       onMouseLeave={() => setOpenMenu(null)}
     >
@@ -206,8 +207,8 @@ function DesktopItem({
           if (event.key === "ArrowDown") {
             event.preventDefault();
             setOpenMenu(item.label);
-            const first = ref.current?.querySelector<HTMLAnchorElement>("a");
-            first?.focus();
+            // The list renders on the next frame.
+            requestAnimationFrame(() => ref.current?.querySelector("a")?.focus());
           }
         }}
       >
@@ -219,7 +220,7 @@ function DesktopItem({
           className="absolute left-0 top-full m-0 list-none bg-paper border border-rule min-w-[16rem] p-3 z-10"
         >
           {item.children.map((child) => (
-            <li key={child.href + child.label}>
+            <li key={child.href}>
               <Link
                 href={child.href}
                 className="block px-3 py-2 text-ink no-underline"
@@ -258,8 +259,8 @@ function MobileItem({ item }: { item: NavItem }) {
       </button>
       {open ? (
         <ul className="mt-3 ml-1 list-none p-0 flex flex-col gap-2">
-          {item.children.map((child) => (
-            <li key={child.href + child.label}>
+          {[{ label: audienceHub.heading, href: item.href }, ...item.children].map((child) => (
+            <li key={child.href}>
               <Link
                 href={child.href}
                 className="text-ink-soft no-underline"

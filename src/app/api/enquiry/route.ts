@@ -57,13 +57,10 @@ export async function POST(request: Request) {
         `Email: ${parsed.data.email}`,
         `Phone: ${parsed.data.phone || "—"}`,
         `Enquiring about: ${aboutLabel}`,
-        `Preferred format: ${formatLabel}`,
+        `In person or online: ${formatLabel}`,
         "",
-        "What brings you to therapy?",
+        site.form.labels.brings,
         parsed.data.brings || "—",
-        "",
-        "Anything else",
-        parsed.data.anythingElse || "—",
       ].join("\n"),
     });
 

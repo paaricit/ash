@@ -16,7 +16,7 @@ export default function NotFound() {
           <p>{site.notFound.body}</p>
         </Prose>
         <div className="mt-8">
-          <PillButton href="/contact">{site.notFound.cta}</PillButton>
+          <PillButton href="/contact">{site.cta.book}</PillButton>
         </div>
       </Container>
     </Section>

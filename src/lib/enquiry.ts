@@ -5,13 +5,12 @@ export const enquirySchema = z.object({
   email: z.email("Please enter a valid email address."),
   phone: z.string().trim().optional().or(z.literal("")),
   brings: z.string().trim().optional().or(z.literal("")),
-  about: z.enum(["individual", "couples", "family", "child"], {
+  about: z.enum(["child", "adult", "couple", "family", "adhd-autism"], {
     error: "Please choose what you are enquiring about.",
   }),
   format: z.enum(["in-person", "online"], {
-    error: "Please choose a preferred format.",
+    error: "Please choose in person or online.",
   }),
-  anythingElse: z.string().trim().optional().or(z.literal("")),
   website: z.string().optional().or(z.literal("")),
 });
 

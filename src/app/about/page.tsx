@@ -1,22 +1,29 @@
+import { BulletList } from "@/components/blocks/BulletList";
 import { ClosingCta } from "@/components/blocks/ClosingCta";
 import { ArchFrame } from "@/components/ui/ArchFrame";
 import { Container } from "@/components/ui/Container";
 import { DisplayHeading } from "@/components/ui/DisplayHeading";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Prose } from "@/components/ui/Prose";
-import { PullQuote } from "@/components/ui/PullQuote";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
-import { pages, site } from "@/content/site";
+import { about } from "@/content/pages/about";
+import { filled, site } from "@/content/site";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
-  title: pages.about.title,
-  description: pages.about.description,
+  title: about.title,
+  description: about.lede,
   path: "/about",
 });
 
 export default function AboutPage() {
+  const credentials = [
+    ...site.therapist.qualifications,
+    site.therapist.registration,
+    site.therapist.additionalTraining,
+  ].filter(filled);
+
   return (
     <>
       <Section tone="paper">
@@ -31,12 +38,19 @@ export default function AboutPage() {
                 />
               </div>
               <div className="lg:col-span-7">
-                <Eyebrow>{site.therapist.titleDisplay}</Eyebrow>
+                <Eyebrow>{about.eyebrow}</Eyebrow>
                 <DisplayHeading as="h1" size="h1" className="mt-4">
-                  {pages.about.heading}
+                  {about.heading.before}
+                  <em>{about.heading.emphasis}</em>
                 </DisplayHeading>
-                <Prose className="mt-8">
-                  {pages.about.paragraphs.map((paragraph) => (
+                <p
+                  className="m-0 mt-6 font-display italic text-ink"
+                  style={{ fontSize: "var(--text-lede)" }}
+                >
+                  {about.lede}
+                </p>
+                <Prose className="mt-6">
+                  {about.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </Prose>
@@ -49,52 +63,22 @@ export default function AboutPage() {
         <Container prose>
           <Reveal>
             <DisplayHeading as="h2" size="h2">
-              {pages.about.qualificationsHeading}
+              {about.expectHeading}
             </DisplayHeading>
-            <ul className="mt-6 list-none p-0 flex flex-col gap-3">
-              {site.therapist.qualifications.map((item) => (
-                <li key={item} className="text-ink-soft">
-                  {item}
-                </li>
-              ))}
-              <li className="text-ink-soft">{site.therapist.registration}</li>
-              <li className="text-ink-soft">{site.therapist.additionalTraining}</li>
-            </ul>
+            <BulletList items={about.expect} className="mt-8" />
           </Reveal>
         </Container>
       </Section>
-      <Section tone="paper">
-        <Container>
-          <Reveal>
+      {credentials.length > 0 ? (
+        <Section tone="paper">
+          <Container prose>
             <DisplayHeading as="h2" size="h2">
-              {pages.about.qualitiesHeading}
+              {about.qualificationsHeading}
             </DisplayHeading>
-            <ul className="mt-8 m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-3">
-              {pages.about.qualities.map((quality) => (
-                <li key={quality.name} className="border-t border-rule pt-6">
-                  <h3
-                    className="font-display m-0 text-ink font-normal"
-                    style={{ fontSize: "var(--text-h3)" }}
-                  >
-                    {quality.name}
-                  </h3>
-                  <p className="m-0 mt-3 text-ink-soft">{quality.body}</p>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </Container>
-      </Section>
-      <Section tone="deep">
-        <Container>
-          <Reveal>
-            <PullQuote
-              text={site.quotes.rogers.text}
-              attribution={site.quotes.rogers.attribution}
-            />
-          </Reveal>
-        </Container>
-      </Section>
+            <BulletList items={credentials} className="mt-6" />
+          </Container>
+        </Section>
+      ) : null}
       <ClosingCta />
     </>
   );

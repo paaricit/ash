@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { enquirySchema } from "@/lib/enquiry";
-import { site } from "@/content/site";
+import { filled, site } from "@/content/site";
 import { PillButton } from "@/components/ui/PillButton";
 
 type FieldErrors = Partial<Record<string, string>>;
@@ -25,7 +25,6 @@ export function EnquiryForm() {
       brings: String(form.get("brings") ?? ""),
       about: String(form.get("about") ?? ""),
       format: String(form.get("format") ?? ""),
-      anythingElse: String(form.get("anythingElse") ?? ""),
       website: String(form.get("website") ?? ""),
     };
 
@@ -61,9 +60,8 @@ export function EnquiryForm() {
 
   if (status === "success") {
     return (
-      <div className="border border-rule bg-paper-deep p-8">
+      <div className="border border-rule bg-paper-deep p-8" role="status">
         <p className="m-0 text-ink">{site.form.success}</p>
-        <p className="m-0 mt-3 text-ink-soft">{site.contact.responseTime}</p>
       </div>
     );
   }
@@ -91,7 +89,6 @@ export function EnquiryForm() {
         id="brings"
         label={site.form.labels.brings}
         as="textarea"
-        placeholder={site.form.bringsPlaceholder}
         error={errors.brings}
       />
       <p className="m-0 -mt-3 text-ink-soft" style={{ fontSize: "var(--text-small)" }}>
@@ -125,22 +122,19 @@ export function EnquiryForm() {
         </div>
         {errors.format ? <Error id="format-error">{errors.format}</Error> : null}
       </fieldset>
-      <Field
-        id="anythingElse"
-        label={site.form.labels.anythingElse}
-        as="textarea"
-        error={errors.anythingElse}
-      />
       <div className="honeypot" aria-hidden="true">
         <label htmlFor="website">Website</label>
         <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
       <PillButton type="submit" disabled={pending}>
-        {pending ? "Sending…" : site.cta.sendEnquiry}
+        {pending ? site.form.sending : site.form.send}
       </PillButton>
       {status === "error" ? (
         <p className="m-0 text-ink-soft" role="status">
-          {site.form.failure} {site.contact.email}.
+          {site.form.failure}
+          {filled(site.contact.email)
+            ? ` ${site.form.failureEmail} ${site.contact.email}.`
+            : null}
         </p>
       ) : null}
     </form>

@@ -11,11 +11,8 @@ export function buildMetadata({
   path: string;
 }): Metadata {
   const url = `${siteUrl()}${path}`;
-  const fullTitle =
-    title === site.practice.name ? title : undefined;
-
   return {
-    title: fullTitle ?? title,
+    title: title === site.practice.name ? { absolute: title } : title,
     description,
     alternates: { canonical: url },
     openGraph: {

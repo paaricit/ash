@@ -1,19 +1,17 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/content/site";
+import { audienceLinks, siteUrl } from "@/content/site";
 import { getInsights } from "@/lib/mdx";
 
 const routes = [
   "/",
-  "/about",
-  "/therapy",
-  "/therapy/what-to-expect",
   "/who-i-work-with",
-  "/who-i-work-with/children-and-adolescents",
-  "/who-i-work-with/couples-and-families",
-  "/insights",
+  ...audienceLinks.map((item) => item.href),
+  "/trauma-informed-therapy",
+  "/therapy",
+  "/about",
+  "/faq",
   "/contact",
   "/privacy",
-  "/terms",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -26,5 +24,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     url: `${origin}/insights/${post.slug}`,
     lastModified: new Date(post.updatedAt),
   }));
-  return [...pages, ...articles];
+  const insightsIndex = articles.length
+    ? [{ url: `${origin}/insights`, lastModified: new Date() }]
+    : [];
+  return [...pages, ...insightsIndex, ...articles];
 }

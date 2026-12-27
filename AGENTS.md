@@ -10,6 +10,7 @@ The practice website for a registered psychotherapist and counsellor. Visual ref
 Squarespace template "Grace" by Sommerful Studio. The written voice is restrained, literary and
 deliberately anti-promise — it refuses to guarantee transformation. **The design must not
 out-promise the words.** No superlatives, no "transform your life", no testimonials, no urgency.
+The primary CTA is "Book a free consultation" and links to the enquiry form.
 
 ## Hard rules
 
@@ -145,7 +146,7 @@ See `src/components/ui/` and `src/components/blocks/`. `Stanza` takes `lines: st
 
 ## Content architecture
 
-`src/content/site.ts` holds every placeholder. Unfilled values are `"[TODO] <description>"`. Insight posts are MDX in `src/content/insights/`.
+`src/content/site.ts` holds practice facts and every placeholder; page copy is in `src/content/pages/`. Unfilled values are `"[TODO] <description>"`. Pass them through `filled()` so they never reach visitors or structured data. Until both crisis services are filled, the crisis notice reads "your local emergency or crisis service". Insight posts are MDX in `src/content/insights/`.
 
 ## Environment
 
